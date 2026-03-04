@@ -15,7 +15,14 @@ class OwnerController extends Controller
 
     public function create()
     {
-        return view('owners.create');
+        $owners = Owner::all();
+        return view('owners.create', compact('owners'));
+    }
+
+    public function show(Owner $owner)
+    {
+        $owner->load('cars');
+        return view('owners.show', compact('owner'));
     }
 
     public function store(Request $request)

@@ -72,6 +72,34 @@
             </div>
         </nav>
 
+        <style>
+            body {
+                background-color: #ffe6f0;
+                font-family: 'Roboto', sans-serif;
+            }
+
+            .card, .container {
+                background-color: #fff;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            }
+
+            .btn {
+                border-radius: 6px;
+            }
+
+            .btn-primary,
+            .btn-success {
+                background-color: #999 !important;
+                border: none;
+            }
+
+            .btn-primary:hover,
+            .btn-success:hover {
+                background-color: #777 !important;
+            }
+        </style>
+
         <main class="py-4">
             @yield('content')
         </main>
