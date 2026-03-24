@@ -7,6 +7,12 @@ use Illuminate\Http\Request;
 
 class OwnerController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+        $this->middleware('role:editor')->except(['index', 'show']);
+    }
+
     public function index()
     {
         $owners = Owner::all();
@@ -15,14 +21,7 @@ class OwnerController extends Controller
 
     public function create()
     {
-        $owners = Owner::all();
-        return view('owners.create', compact('owners'));
-    }
-
-    public function show(Owner $owner)
-    {
-        $owner->load('cars');
-        return view('owners.show', compact('owner'));
+        return view('owners.create');
     }
 
     public function store(Request $request)
@@ -33,7 +32,14 @@ class OwnerController extends Controller
         ]);
 
         Owner::create($request->all());
-        return redirect()->route('owners.index')->with('success', 'Owner added.');
+
+        return redirect()->route('owners.index')->with('success', 'Owner created successfully.');
+    }
+
+    public function show(Owner $owner)
+    {
+        $owner->load('cars');
+        return view('owners.show', compact('owner'));
     }
 
     public function edit(Owner $owner)
@@ -49,12 +55,14 @@ class OwnerController extends Controller
         ]);
 
         $owner->update($request->all());
-        return redirect()->route('owners.index')->with('success', 'Owner updated.');
+
+        return redirect()->route('owners.index')->with('success', 'Owner updated successfully.');
     }
 
     public function destroy(Owner $owner)
     {
         $owner->delete();
-        return redirect()->route('owners.index')->with('success', 'Owner deleted.');
+
+        return redirect()->route('owners.index')->with('success', 'Owner deleted successfully.');
     }
 }

@@ -11,11 +11,14 @@
     <div class="page-box">
         <h2 class="mb-4">Owners</h2>
 
-        <div class="mb-3 d-flex gap-2">
-            <a href="{{ route('owners.create') }}" class="btn btn-gray">Add Owner</a>
-            <a href="{{ route('cars.create') }}" class="btn btn-gray">Add Car</a>
-            <a href="{{ route('cars.index') }}" class="btn btn-gray">Cars List</a>
-        </div>
+        @auth
+            @if(auth()->user()->role === 'editor')
+                <div class="mb-3 d-flex gap-2">
+                    <a href="{{ route('owners.create') }}" class="btn btn-gray">Add Owner</a>
+                    <a href="{{ route('cars.create') }}" class="btn btn-gray">Add Car</a>
+                </div>
+            @endif
+        @endauth
 
         @if(session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
@@ -38,13 +41,16 @@
                     <td>{{ $owner->surname }}</td>
                     <td>
                         <a href="{{ route('owners.show', $owner) }}" class="btn btn-sm btn-info">View</a>
-                        <a href="{{ route('owners.edit', $owner) }}" class="btn btn-sm btn-secondary">Edit</a>
 
-                        <form action="{{ route('owners.destroy', $owner) }}" method="POST" style="display:inline-block;">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this owner?')">Delete</button>
-                        </form>
+                        @if(auth()->user()->role === 'editor')
+                            <a href="{{ route('owners.edit', $owner) }}" class="btn btn-sm btn-secondary">Edit</a>
+
+                            <form action="{{ route('owners.destroy', $owner) }}" method="POST" style="display:inline-block;">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this owner?')">Delete</button>
+                            </form>
+                        @endif
                     </td>
                 </tr>
             @endforeach

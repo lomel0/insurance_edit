@@ -11,10 +11,11 @@
     <div class="page-box">
         <h2 class="mb-4">Cars</h2>
 
-        <div class="mb-3 d-flex gap-2">
-            <a href="{{ route('cars.create') }}" class="btn btn-gray">Add Car</a>
-            <a href="{{ route('owners.index') }}" class="btn btn-gray">Owners List</a>
-        </div>
+        @auth
+            @if(auth()->user()->role === 'editor')
+                <a href="{{ route('cars.create') }}" class="btn btn-gray mb-3">Add Car</a>
+            @endif
+        @endauth
 
         @if(session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
@@ -38,13 +39,17 @@
                     <td>{{ $car->model }}</td>
                     <td>{{ $car->owner->name }} {{ $car->owner->surname }}</td>
                     <td>
-                        <a href="{{ route('cars.edit', $car) }}" class="btn btn-sm btn-secondary">Edit</a>
+                        @if(auth()->user()->role === 'editor')
+                            <a href="{{ route('cars.edit', $car) }}" class="btn btn-sm btn-secondary">Edit</a>
 
-                        <form action="{{ route('cars.destroy', $car) }}" method="POST" style="display:inline-block;">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this car?')">Delete</button>
-                        </form>
+                            <form action="{{ route('cars.destroy', $car) }}" method="POST" style="display:inline-block;">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this car?')">Delete</button>
+                            </form>
+                        @else
+                            <span class="text-muted">View only</span>
+                        @endif
                     </td>
                 </tr>
             @endforeach

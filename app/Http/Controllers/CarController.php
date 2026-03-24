@@ -8,6 +8,12 @@ use Illuminate\Http\Request;
 
 class CarController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+        $this->middleware('role:editor')->except(['index']);
+    }
+
     public function index()
     {
         $cars = Car::with('owner')->get();
@@ -31,7 +37,7 @@ class CarController extends Controller
 
         Car::create($request->all());
 
-        return redirect()->route('cars.index');
+        return redirect()->route('cars.index')->with('success', 'Car created successfully.');
     }
 
     public function edit(Car $car)
@@ -51,12 +57,13 @@ class CarController extends Controller
 
         $car->update($request->all());
 
-        return redirect()->route('cars.index');
+        return redirect()->route('cars.index')->with('success', 'Car updated successfully.');
     }
 
     public function destroy(Car $car)
     {
         $car->delete();
-        return redirect()->route('cars.index');
+
+        return redirect()->route('cars.index')->with('success', 'Car deleted successfully.');
     }
 }
